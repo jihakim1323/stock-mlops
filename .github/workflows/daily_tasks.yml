@@ -1,0 +1,36 @@
+name: Daily Python Script
+
+on:
+  schedule:
+    # Runs every day at midnight UTC
+    - cron: '0 0 * * *'
+
+jobs:
+  run-script:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.12'  # Python 3.12 compatible
+
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip setuptools wheel
+          pip install -r src/requirements.txt
+
+      - name: Verify dependencies
+        run: |
+          pip check
+
+      - name: Run Daily Tasks
+        run: |
+          python src/jobs.py --freq=daily --log-level=INFO
+
+
+
+          
